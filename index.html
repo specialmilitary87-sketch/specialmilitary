@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alicia's — Boutique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+    
+    :root{
+      --cream:#f7f3ef;
+      --rosa:#d6a7a0;
+      --charcoal:#2a2a2a;
+      --muted:#7b7b7b;
+      --accent:#b36b64;
+      --gold:#d4af37;
+      --emerald:#2d5f4f;
+      --coral:#ff6b6b;
+      --blush:#ffc0cb;
+      --max-width:1100px;
+    }
+    
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes glow{0%,100%{box-shadow:0 0 20px rgba(212,175,55,0.3)}50%{box-shadow:0 0 40px rgba(212,175,55,0.6)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+    @keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+    
+    *{box-sizing:border-box}
+    
+    html{scroll-behavior:smooth}
+    
+    body{
+      margin:0;
+      font-family:Montserrat,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--charcoal);
+      background:linear-gradient(135deg, #f7f3ef 0%, #fdf6f0 50%, #f3f8fb 100%);
+      background-attachment:fixed;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      transition:background 0.35s ease, color 0.35s ease;
+      overflow-x:hidden;
+    }
+    
+    .container{width:90%;max-width:var(--max-width);margin:0 auto;padding:3rem 0;}
+    
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:2rem;
+      padding:1.5rem;
+      background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(212,175,55,0.1));
+      border-radius:12px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 8px 32px rgba(45,95,79,0.1);
+      animation:slideInLeft 0.8s ease;
+    }
+    
+    .brand{
+      font-family: "Playfair Display", serif;
+      font-size:2rem;
+      letter-spacing:2px;
+      background:linear-gradient(135deg, #2d5f4f, #d4af37, #ff6b6b);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      font-weight:700;
+      animation:pulse 2s infinite;
+    }
+    
+    nav a{
+      margin-left:1.5rem;
+      color:var(--charcoal);
+      text-decoration:none;
+      font-weight:600;
+      position:relative;
+      transition:all 0.3s ease;
+    }
+    
+    nav a::after{
+      content:'';
+      position:absolute;
+      bottom:-5px;
+      left:0;
+      width:0;
+      height:3px;
+      background:linear-gradient(90deg, #d4af37, #ff6b6b);
+      transition:width 0.3s ease;
+    }
+    
+    nav a:hover{color:#d4af37;transform:translateY(-2px)}
+    nav a:hover::after{width:100%}
+    
+    .hero{
+      background-image:linear-gradient(135deg, rgba(45,95,79,0.4), rgba(212,175,55,0.3)), url('https://images.unsplash.com/photo-1520975911040-5b8f6d1a4f3a?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b6c9a1d7a9a7f2d9f2f9a9b8f3a1c1');
+      background-size:cover;
+      background-position:center;
+      border-radius:16px;
+      padding:6rem 2rem;
+      margin-bottom:3rem;
+      color:var(--charcoal);
+      display:flex;
+      align-items:center;
+      box-shadow:0 15px 50px rgba(45,95,79,0.2);
+      animation:fadeInUp 1s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .hero::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:radial-gradient(circle at 20% 50%, rgba(255,107,107,0.1), transparent);
+      pointer-events:none;
+    }
+    
+    .hero-inner{
+      max-width:700px;
+      background:linear-gradient(135deg, rgba(255,255,255,0.95), rgba(212,175,55,0.15));
+      padding:2.5rem;
+      border-radius:16px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(212,175,55,0.3);
+      box-shadow:0 8px 32px rgba(0,0,0,0.1);
+      z-index:1;
+    }
+    
+    .hero h1{
+      font-family: "Playfair Display", serif;
+      font-size:2.8rem;
+      margin:0 0 0.8rem;
+      background:linear-gradient(135deg, #2d5f4f, #d4af37);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    
+    .hero p{margin:0;color:#555;font-size:1.1rem;}
+    
+    .btn{
+      display:inline-block;
+      padding:0.8rem 1.6rem;
+      background:linear-gradient(135deg, #d4af37, #ff6b6b);
+      color:#fff;
+      text-decoration:none;
+      border-radius:8px;
+      margin-top:1.2rem;
+      font-weight:700;
+      letter-spacing:0.5px;
+      transition:all 0.3s ease;
+      box-shadow:0 6px 20px rgba(212,175,55,0.4);
+      border:none;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .btn::before{
+      content:'';
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:0;
+      height:0;
+      background:rgba(255,255,255,0.3);
+      border-radius:50%;
+      transform:translate(-50%, -50%);
+      transition:width 0.6s, height 0.6s;
+    }
+    
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 30px rgba(212,175,55,0.6);
+    }
+    
+    .btn:hover::before{width:300px;height:300px}
+    
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:2rem;
+      margin:3rem 0;
+      align-items:start;
+    }
+    
+    .about, .shop-hours{
+      background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(212,175,55,0.1));
+      padding:2rem;
+      border-radius:16px;
+      border:1px solid rgba(212,175,55,0.2);
+      box-shadow:0 10px 40px rgba(45,95,79,0.1);
+      transition:all 0.3s ease;
+      animation:fadeInUp 1s ease;
+    }
+    
+    .about:hover, .shop-hours:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 50px rgba(45,95,79,0.2);
+      border-color:rgba(212,175,55,0.5);
+    }
+    
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.5rem;
+      margin:2rem 0;
+    }
+    
+    .gallery img{
+      width:100%;
+      display:block;
+      border-radius:12px;
+      height:220px;
+      object-fit:cover;
+      transition:all 0.4s ease;
+      box-shadow:0 8px 25px rgba(0,0,0,0.15);
+      cursor:pointer;
+      border:3px solid transparent;
+    }
+    
+    .gallery img:hover{
+      transform:scale(1.08) rotate(1deg);
+      box-shadow:0 15px 40px rgba(45,95,79,0.3);
+      border-color:#d4af37;
+    }
+    
+    .section-title{
+      font-family:"Playfair Display",serif;
+      font-size:1.8rem;
+      margin-bottom:1.2rem;
+      background:linear-gradient(135deg, #2d5f4f, #d4af37, #ff6b6b);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      font-weight:700;
+      letter-spacing:0.5px;
+    }
+    
+    #collection{animation:fadeInUp 1s ease 0.2s both}
+    
+    footer{
+      margin-top:4rem;
+      padding:2rem;
+      background:linear-gradient(135deg, #2d5f4f, #1a3a33);
+      color:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      flex-wrap:wrap;
+      border-radius:16px;
+      box-shadow:0 10px 40px rgba(45,95,79,0.3);
+    }
+    
+    footer a{color:#d4af37;text-decoration:none;transition:0.3s}
+    footer a:hover{color:#ff6b6b}
+    
+    form.contact{
+      background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(212,175,55,0.1));
+      padding:2rem;
+      border-radius:16px;
+      display:grid;
+      gap:1rem;
+      border:1px solid rgba(212,175,55,0.2);
+      box-shadow:0 10px 40px rgba(45,95,79,0.1);
+      animation:fadeInUp 1s ease 0.3s both;
+    }
+    
+    input[type="text"],input[type="email"],textarea{
+      width:100%;
+      padding:0.8rem;
+      border:2px solid #e0e0e0;
+      border-radius:8px;
+      font-size:0.95rem;
+      transition:all 0.3s ease;
+      font-family:inherit;
+    }
+    
+    input[type="text"]:focus,input[type="email"]:focus,textarea:focus{
+      outline:none;
+      border-color:#d4af37;
+      box-shadow:0 0 15px rgba(212,175,55,0.3);
+      background:rgba(212,175,55,0.05);
+    }
+    
+    input[type="submit"]{
+      background:linear-gradient(135deg, #d4af37, #ff6b6b);
+      color:#fff;
+      border:none;
+      padding:0.8rem 1.6rem;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+      transition:all 0.3s ease;
+      box-shadow:0 6px 20px rgba(212,175,55,0.4);
+      font-size:1rem;
+    }
+    
+    input[type="submit"]:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 30px rgba(212,175,55,0.6);
+    }
+    
+    .theme-toggle{
+      position:fixed;
+      top:20px;
+      right:20px;
+      background:linear-gradient(135deg, #d4af37, #ff6b6b);
+      border:none;
+      color:#fff;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:0 6px 20px rgba(212,175,55,0.4);
+      font-size:1.3rem;
+      transition:all 0.3s ease;
+      z-index:1000;
+    }
+    
+    .theme-toggle:hover{
+      transform:rotate(20deg) scale(1.1);
+      box-shadow:0 10px 30px rgba(212,175,55,0.6);
+    }
+    
+    body.dark-mode{
+      background:linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color:#e0e0e0;
+    }
+
+    body.dark-mode .hero{
+      background-image:linear-gradient(135deg, rgba(10,10,20,0.6), rgba(40,40,60,0.4)), url('https://images.unsplash.com/photo-1520975911040-5b8f6d1a4f3a?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b6c9a1d7a9a7f2d9f2f9a9b8f3a1c1');
+      box-shadow:0 15px 50px rgba(0,0,0,0.5);
+    }
+
+    body.dark-mode .hero-inner{
+      background:linear-gradient(135deg, rgba(20,20,30,0.7), rgba(30,30,40,0.4));
+      border-color:rgba(255,255,255,0.04);
+      color:var(--muted);
+    }
+
+    body.dark-mode .btn{
+      background:linear-gradient(135deg, #6b7280, #9f7aea);
+      color:#fff;
+      box-shadow:0 8px 30px rgba(0,0,0,0.5);
+    }
+
+    body.dark-mode footer{
+      background:linear-gradient(135deg, #0b1320, #061026);
+    }
+    
+    body.dark-mode header,body.dark-mode .about,body.dark-mode .shop-hours,body.dark-mode form.contact{
+      background:linear-gradient(135deg, rgba(30,30,50,0.8), rgba(212,175,55,0.1));
+      border-color:rgba(212,175,55,0.3);
+    }
+    
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr;gap:1rem}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .hero{padding:3rem 1rem}
+      .brand{font-size:1.5rem}
+    }
+    
+    @media (max-width:520px){
+      .gallery{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start}
+      nav a{margin-left:0;margin-top:0.5rem}
+      .hero h1{font-size:1.8rem}
+      .theme-toggle{width:40px;height:40px;font-size:1rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Alicia's collection</div>
+      <nav>
+        <a href="#boutique">Boutique</a>
+        <a href="#collection">Collection</a>
+        <a href="#visit">Visit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Boutique hero">
+      <div class="hero-inner">
+        <h1>Parisian Elegance — Curated Ready-to-Wear</h1>
+        <p>Handpicked garments, timeless accessories, and a quiet corner of Parisian style. Visit us on Rue de la Mode for an intimate shopping experience.</p>
+        <a class="btn" href="#collection">Explore Collection</a>
+      </div>
+    </section>
+
+    <div class="grid" id="boutique">
+      <div class="about">
+        <div class="section-title">About the Boutique</div>
+        <p style="color:var(--muted)">Founded in the heart of Mexico, Alicia's collection celebrates classic silhouettes and modern craftsmanship. Our small atelier collaborates with local designers and artisans to present seasonal collections that feel personal and refined.</p>
+        <ul style="margin-top:.8rem;color:var(--muted)">
+          <li>Limited runs & artisanal pieces</li>
+          <li>Custom fittings by appointment</li>
+          <li>Sustainable materials and ethical production</li>
+        </ul>
+      </div>
+
+      <aside class="shop-hours">
+        <div class="section-title">Visit Us</div>
+        <p style="margin:0;color:var(--muted)">123 Rue de la Mode, 75001 Paris</p>
+        <p style="margin:.4rem 0 0;color:var(--muted)">Tue–Sat: 11:00 — 19:00<br>Sun–Mon: Closed</p>
+        <a class="btn" href="https://www.google.com/maps/search/Paris+boutique" target="_blank" rel="noopener">Find on map</a>
+      </aside>
+    </div>
+
+    <section id="collection">
+      <div class="section-title">New Arrivals</div>
+      <div class="gallery" aria-label="Product gallery">
+        <img src="https://plus.unsplash.com/premium_photo-1675186049366-64a655f8f537?q=80&w=387" alt="Product 1 — silk dress">
+        <img src="https://images.unsplash.com/photo-1773217503639-d2b56d7dd7df?q=80&w=870" alt="Product 2 — tailored coat">
+        <img src="https://plus.unsplash.com/premium_photo-1664392147011-2a720f214e01?q=80&w=578" alt="Product 3 — leather bag">
+        <img src="https://plus.unsplash.com/premium_photo-1701069513368-75014cc5f204?q=80&w=870" alt="Product 4 — knitwear">
+        <img src="https://plus.unsplash.com/premium_photo-1681276170281-cf50a487a1b7?q=80&w=387" alt="Product 5 — accessory">
+        <img src="https://plus.unsplash.com/premium_photo-1738862176120-7767fce1244f?q=80&w=387" alt="Product 6 — shoes">
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:2.5rem">
+      <div class="section-title">Contact & Appointments</div>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:1.2rem;margin-top:.8rem">
+        <form class="contact" style="max-width:100%" aria-label="Contact form">
+          <label>
+            <span style="font-weight:600;font-size:.95rem">Name</span>
+            <input type="text" name="name" placeholder="Your name">
+          </label>
+          <label>
+            <span style="font-weight:600;font-size:.95rem">Email</span>
+            <input type="email" name="email" placeholder="berthalara2614@gmail.com">
+          </label>
+          <label>
+            <span style="font-weight:600;font-size:.95rem">Message</span>
+            <textarea name="message" rows="4" placeholder="Enquiries or appointment requests"></textarea>
+          </label>
+          <input type="submit" value="Send message">
+        </form>
+
+        <div style="background:#fff;padding:1rem;border-radius:8px">
+          <div style="font-weight:600;margin-bottom:.6rem">Connect</div>
+          <p style="margin:0 .0 .6rem;color:var(--muted)">Follow our latest drops and behind-the-scenes on Instagram.</p>
+          <a class="btn" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Alicia's collection</div>
+      <div style="color:var(--muted)">Made with care in Mexico • <a href="#visit" style="color:var(--charcoal);text-decoration:underline">Book a fitting</a></div>
+    </footer>
+  </div>
+
+  <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <script>
+    // Dark Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    themeToggle.addEventListener('click', () => {
+      const isDark = body.classList.toggle('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      if (window.progressBar) {
+        window.progressBar.style.background = isDark ? 'linear-gradient(90deg, #4b5563, #7c3aed)' : 'linear-gradient(90deg, #d4af37, #ff6b6b)';
+      }
+    });
+
+    // Load saved theme or follow system preference if unset
+    (function initTheme() {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        body.classList.add('dark-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      }
+    })();
+
+    // Smooth Scroll for Navigation Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for Animation on Scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section, .about, .shop-hours').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    // Form Validation and Submission
+    const form = document.querySelector('form.contact');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        
+        const name = this.querySelector('input[name="name"]').value.trim();
+        const email = this.querySelector('input[name="email"]').value.trim();
+        const message = this.querySelector('textarea[name="message"]').value.trim();
+        
+        if (!name) {
+          alert('Please enter your name');
+          return;
+        }
+        
+        if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+          alert('Please enter a valid email');
+          return;
+        }
+        
+        if (!message) {
+          alert('Please enter a message');
+          return;
+        }
+        
+        // Create success message
+        const successMsg = document.createElement('div');
+        successMsg.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg, #2d5f4f, #d4af37);color:white;padding:1.5rem 2rem;border-radius:12px;box-shadow:0 10px 30px rgba(45,95,79,0.3);font-weight:700;z-index:2000;animation:slideInLeft 0.5s ease;';
+        successMsg.textContent = '✓ Message sent successfully! We\'ll get back to you soon.';
+        document.body.appendChild(successMsg);
+        
+        // Clear form
+        this.reset();
+        
+        // Remove success message after 4 seconds
+        setTimeout(() => {
+          successMsg.style.animation = 'slideInLeft 0.5s ease reverse';
+          setTimeout(() => successMsg.remove(), 500);
+        }, 4000);
+      });
+    }
+
+    // Image Gallery Hover Effects with Enhanced Interactivity
+    document.querySelectorAll('.gallery img').forEach((img, index) => {
+      img.style.animationDelay = `${index * 0.1}s`;
+      img.addEventListener('mouseenter', function() {
+        this.style.filter = 'brightness(1.1) saturate(1.2)';
+      });
+      img.addEventListener('mouseleave', function() {
+        this.style.filter = 'brightness(1) saturate(1)';
+      });
+    });
+
+    // Add ripple effect to buttons
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        
+        ripple.style.cssText = `
+          position: absolute;
+          width: ${size}px;
+          height: ${size}px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.6);
+          left: ${x}px;
+          top: ${y}px;
+          animation: ripple-animation 0.6s ease-out;
+        `;
+        
+        this.style.position = 'relative';
+        this.style.overflow = 'hidden';
+        this.appendChild(ripple);
+        
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    // Add ripple animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Parallax effect on scroll
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.style.backgroundPosition = `center ${scrolled * 0.5}px`;
+      }
+    });
+
+    // Add scroll progress bar
+    const progressBar = document.createElement('div');
+    progressBar.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #d4af37, #ff6b6b);
+      z-index: 999;
+      width: 0%;
+      transition: width 0.1s ease;
+    `;
+    document.body.insertBefore(progressBar, document.body.firstChild);
+    // expose for theme toggle sync and set initial color based on theme
+    window.progressBar = progressBar;
+    if (document.body.classList.contains('dark-mode')) {
+      progressBar.style.background = 'linear-gradient(90deg, #4b5563, #7c3aed)';
+    }
+
+    window.addEventListener('scroll', () => {
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = window.pageYOffset;
+      const width = (scrolled / windowHeight) * 100;
+      progressBar.style.width = width + '%';
+    });
+
+    // Product counter animation
+    function animateCounter(element, target, duration = 2000) {
+      let current = 0;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target;
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current);
+        }
+      }, 16);
+    }
+
+    // Navbar scroll effect
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 50) {
+        header.style.boxShadow = '0 10px 40px rgba(45,95,79,0.2)';
+        header.style.borderBottom = '2px solid rgba(212,175,55,0.3)';
+      } else {
+        header.style.boxShadow = '0 8px 32px rgba(45,95,79,0.1)';
+        header.style.borderBottom = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alicia's — Boutique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+    
+    :root{
+      --cream:#f7f3ef;
+      --rosa:#d6a7a0;
+      --charcoal:#2a2a2a;
+      --muted:#7b7b7b;
+      --accent:#b36b64;
+      --gold:#d4af37;
+      --emerald:#2d5f4f;
+      --coral:#ff6b6b;
+      --blush:#ffc0cb;
+      --max-width:1100px;
+    }
+    
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes glow{0%,100%{box-shadow:0 0 20px rgba(212,175,55,0.3)}50%{box-shadow:0 0 40px rgba(212,175,55,0.6)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+    @keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+    
+    *{box-sizing:border-box}
+    
+    html{scroll-behavior:smooth}
+    
+    body{
+      margin:0;
+      font-family:Montserrat,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--charcoal);
+      background:linear-gradient(135deg, #f7f3ef 0%, #fdf6f0 50%, #f3f8fb 100%);
+      background-attachment:fixed;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    
+    .container{width:90%;max-width:var(--max-width);margin:0 auto;padding:3rem 0;}
+    
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:2rem;
+      padding:1.5rem;
+      background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(212,175,55,0.1));
+      border-radius:12px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 8px 32px rgba(45,95,79,0.1);
+      animation:slideInLeft 0.8s ease;
+    }
+    
+    .brand{
+      font-family: "Playfair Display", serif;
+      font-size:2rem;
+      letter-spacing:2px;
+      background:linear-gradient(135deg, #2d5f4f, #d4af37, #ff6b6b);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      font-weight:700;
+      animation:pulse 2s infinite;
+    }
+    
+    nav a{
+      margin-left:1.5rem;
+      color:var(--charcoal);
+      text-decoration:none;
+      font-weight:600;
+      position:relative;
+      transition:all 0.3s ease;
+    }
+    
+    nav a::after{
+      content:'';
+      position:absolute;
+      bottom:-5px;
+      left:0;
+      width:0;
+      height:3px;
+      background:linear-gradient(90deg, #d4af37, #ff6b6b);
+      transition:width 0.3s ease;
+    }
+    
+    nav a:hover{color:#d4af37;transform:translateY(-2px)}
+    nav a:hover::after{width:100%}
+    
+    .hero{
+      background-image:linear-gradient(135deg, rgba(45,95,79,0.4), rgba(212,175,55,0.3)), url('https://images.unsplash.com/photo-1520975911040-5b8f6d1a4f3a?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b6c9a1d7a9a7f2d9f2f9a9b8f3a1c1');
+      background-size:cover;
+      background-position:center;
+      border-radius:16px;
+      padding:6rem 2rem;
+      margin-bottom:3rem;
+      color:var(--charcoal);
+      display:flex;
+      align-items:center;
+      box-shadow:0 15px 50px rgba(45,95,79,0.2);
+      animation:fadeInUp 1s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .hero::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:radial-gradient(circle at 20% 50%, rgba(255,107,107,0.1), transparent);
+      pointer-events:none;
+    }
+    
+    .hero-inner{
+      max-width:700px;
+      background:linear-gradient(135deg, rgba(255,255,255,0.95), rgba(212,175,55,0.15));
+      padding:2.5rem;
+      border-radius:16px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(212,175,55,0.3);
+      box-shadow:0 8px 32px rgba(0,0,0,0.1);
+      z-index:1;
+    }
+    
+    .hero h1{
+      font-family: "Playfair Display", serif;
+      font-size:2.8rem;
+      margin:0 0 0.8rem;
+      background:linear-gradient(135deg, #2d5f4f, #d4af37);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    
+    .hero p{margin:0;color:#555;font-size:1.1rem;}
+    
+    .btn{
+      display:inline-block;
+      padding:0.8rem 1.6rem;
+      background:linear-gradient(135deg, #d4af37, #ff6b6b);
+      color:#fff;
+      text-decoration:none;
+      border-radius:8px;
+      margin-top:1.2rem;
+      font-weight:700;
+      letter-spacing:0.5px;
+      transition:all 0.3s ease;
+      box-shadow:0 6px 20px rgba(212,175,55,0.4);
+      border:none;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .btn::before{
+      content:'';
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:0;
+      height:0;
+      background:rgba(255,255,255,0.3);
+      border-radius:50%;
+      transform:translate(-50%, -50%);
+      transition:width 0.6s, height 0.6s;
+    }
+    
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 30px rgba(212,175,55,0.6);
+    }
+    
+    .btn:hover::before{width:300px;height:300px}
+    
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:2rem;
+      margin:3rem 0;
+      align-items:start;
+    }
+    
+    .about, .shop-hours{
+      background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(212,175,55,0.1));
+      padding:2rem;
+      border-radius:16px;
+      border:1px solid rgba(212,175,55,0.2);
+      box-shadow:0 10px 40px rgba(45,95,79,0.1);
+      transition:all 0.3s ease;
+      animation:fadeInUp 1s ease;
+    }
+    
+    .about:hover, .shop-hours:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 50px rgba(45,95,79,0.2);
+      border-color:rgba(212,175,55,0.5);
+    }
+    
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.5rem;
+      margin:2rem 0;
+    }
+    
+    .gallery img{
+      width:100%;
+      display:block;
+      border-radius:12px;
+      height:220px;
+      object-fit:cover;
+      transition:all 0.4s ease;
+      box-shadow:0 8px 25px rgba(0,0,0,0.15);
+      cursor:pointer;
+      border:3px solid transparent;
+    }
+    
+    .gallery img:hover{
+      transform:scale(1.08) rotate(1deg);
+      box-shadow:0 15px 40px rgba(45,95,79,0.3);
+      border-color:#d4af37;
+    }
+    
+    .section-title{
+      font-family:"Playfair Display",serif;
+      font-size:1.8rem;
+      margin-bottom:1.2rem;
+      background:linear-gradient(135deg, #2d5f4f, #d4af37, #ff6b6b);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      font-weight:700;
+      letter-spacing:0.5px;
+    }
+    
+    #collection{animation:fadeInUp 1s ease 0.2s both}
+    
+    footer{
+      margin-top:4rem;
+      padding:2rem;
+      background:linear-gradient(135deg, #2d5f4f, #1a3a33);
+      color:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      flex-wrap:wrap;
+      border-radius:16px;
+      box-shadow:0 10px 40px rgba(45,95,79,0.3);
+    }
+    
+    footer a{color:#d4af37;text-decoration:none;transition:0.3s}
+    footer a:hover{color:#ff6b6b}
+    
+    form.contact{
+      background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(212,175,55,0.1));
+      padding:2rem;
+      border-radius:16px;
+      display:grid;
+      gap:1rem;
+      border:1px solid rgba(212,175,55,0.2);
+      box-shadow:0 10px 40px rgba(45,95,79,0.1);
+      animation:fadeInUp 1s ease 0.3s both;
+    }
+    
+    input[type="text"],input[type="email"],textarea{
+      width:100%;
+      padding:0.8rem;
+      border:2px solid #e0e0e0;
+      border-radius:8px;
+      font-size:0.95rem;
+      transition:all 0.3s ease;
+      font-family:inherit;
+    }
+    
+    input[type="text"]:focus,input[type="email"]:focus,textarea:focus{
+      outline:none;
+      border-color:#d4af37;
+      box-shadow:0 0 15px rgba(212,175,55,0.3);
+      background:rgba(212,175,55,0.05);
+    }
+    
+    input[type="submit"]{
+      background:linear-gradient(135deg, #d4af37, #ff6b6b);
+      color:#fff;
+      border:none;
+      padding:0.8rem 1.6rem;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+      transition:all 0.3s ease;
+      box-shadow:0 6px 20px rgba(212,175,55,0.4);
+      font-size:1rem;
+    }
+    
+    input[type="submit"]:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 30px rgba(212,175,55,0.6);
+    }
+    
+    .theme-toggle{
+      position:fixed;
+      top:20px;
+      right:20px;
+      background:linear-gradient(135deg, #d4af37, #ff6b6b);
+      border:none;
+      color:#fff;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:0 6px 20px rgba(212,175,55,0.4);
+      font-size:1.3rem;
+      transition:all 0.3s ease;
+      z-index:1000;
+    }
+    
+    .theme-toggle:hover{
+      transform:rotate(20deg) scale(1.1);
+      box-shadow:0 10px 30px rgba(212,175,55,0.6);
+    }
+    
+    body.dark-mode{
+      background:linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color:#e0e0e0;
+    }
+    
+    body.dark-mode header,body.dark-mode .about,body.dark-mode .shop-hours,body.dark-mode form.contact{
+      background:linear-gradient(135deg, rgba(30,30,50,0.8), rgba(212,175,55,0.1));
+      border-color:rgba(212,175,55,0.3);
+    }
+    
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr;gap:1rem}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .hero{padding:3rem 1rem}
+      .brand{font-size:1.5rem}
+    }
+    
+    @media (max-width:520px){
+      .gallery{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start}
+      nav a{margin-left:0;margin-top:0.5rem}
+      .hero h1{font-size:1.8rem}
+      .theme-toggle{width:40px;height:40px;font-size:1rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Alicia's collection</div>
+      <nav>
+        <a href="#boutique">Boutique</a>
+        <a href="#collection">Collection</a>
+        <a href="#visit">Visit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Boutique hero">
+      <div class="hero-inner">
+        <h1>Parisian Elegance — Curated Ready-to-Wear</h1>
+        <p>Handpicked garments, timeless accessories, and a quiet corner of Parisian style. Visit us on Rue de la Mode for an intimate shopping experience.</p>
+        <a class="btn" href="#collection">Explore Collection</a>
+      </div>
+    </section>
+
+    <div class="grid" id="boutique">
+      <div class="about">
+        <div class="section-title">About the Boutique</div>
+        <p style="color:var(--muted)">Founded in the heart of Mexico, Alicia's collection celebrates classic silhouettes and modern craftsmanship. Our small atelier collaborates with local designers and artisans to present seasonal collections that feel personal and refined.</p>
+        <ul style="margin-top:.8rem;color:var(--muted)">
+          <li>Limited runs & artisanal pieces</li>
+          <li>Custom fittings by appointment</li>
+          <li>Sustainable materials and ethical production</li>
+        </ul>
+      </div>
+
+      <aside class="shop-hours">
+        <div class="section-title">Visit Us</div>
+        <p style="margin:0;color:var(--muted)">123 Rue de la Mode, 75001 Paris</p>
+        <p style="margin:.4rem 0 0;color:var(--muted)">Tue–Sat: 11:00 — 19:00<br>Sun–Mon: Closed</p>
+        <a class="btn" href="https://www.google.com/maps/search/Paris+boutique" target="_blank" rel="noopener">Find on map</a>
+      </aside>
+    </div>
+
+    <section id="collection">
+      <div class="section-title">New Arrivals</div>
+      <div class="gallery" aria-label="Product gallery">
+        <!-- Photos are loaded from the backend at /api/photos -->
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:2.5rem">
+      <div class="section-title">Contact & Appointments</div>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:1.2rem;margin-top:.8rem">
+        <form class="contact" style="max-width:100%" aria-label="Contact form">
+          <label>
+            <span style="font-weight:600;font-size:.95rem">Name</span>
+            <input type="text" name="name" placeholder="Your name">
+          </label>
+          <label>
+            <span style="font-weight:600;font-size:.95rem">Email</span>
+            <input type="email" name="email" placeholder="berthalara2614@gmail.com">
+          </label>
+          <label>
+            <span style="font-weight:600;font-size:.95rem">Message</span>
+            <textarea name="message" rows="4" placeholder="Enquiries or appointment requests"></textarea>
+          </label>
+          <input type="submit" value="Send message">
+        </form>
+
+        <div style="background:#fff;padding:1rem;border-radius:8px">
+          <div style="font-weight:600;margin-bottom:.6rem">Connect</div>
+          <p style="margin:0 .0 .6rem;color:var(--muted)">Follow our latest drops and behind-the-scenes on Instagram.</p>
+          <a class="btn" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Alicia's collection</div>
+      <div style="color:var(--muted)">Made with care in Mexico • <a href="#visit" style="color:var(--charcoal);text-decoration:underline">Book a fitting</a></div>
+    </footer>
+  </div>
+
+  <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <script>
+    // Dark Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+      themeToggle.innerHTML = body.classList.contains('dark-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark-mode');
+      themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+
+    // Smooth Scroll for Navigation Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for Animation on Scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section, .about, .shop-hours').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    // Form Validation and Submission
+    const form = document.querySelector('form.contact');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        
+        const name = this.querySelector('input[name="name"]').value.trim();
+        const email = this.querySelector('input[name="email"]').value.trim();
+        const message = this.querySelector('textarea[name="message"]').value.trim();
+        
+        if (!name) {
+          alert('Please enter your name');
+          return;
+        }
+        
+        if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+          alert('Please enter a valid email');
+          return;
+        }
+        
+        if (!message) {
+          alert('Please enter a message');
+          return;
+        }
+        
+        // Create success message
+        const successMsg = document.createElement('div');
+        successMsg.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg, #2d5f4f, #d4af37);color:white;padding:1.5rem 2rem;border-radius:12px;box-shadow:0 10px 30px rgba(45,95,79,0.3);font-weight:700;z-index:2000;animation:slideInLeft 0.5s ease;';
+        successMsg.textContent = '✓ Message sent successfully! We\'ll get back to you soon.';
+        document.body.appendChild(successMsg);
+        
+        // Clear form
+        this.reset();
+        
+        // Remove success message after 4 seconds
+        setTimeout(() => {
+          successMsg.style.animation = 'slideInLeft 0.5s ease reverse';
+          setTimeout(() => successMsg.remove(), 500);
+        }, 4000);
+      });
+    }
+
+    // Image Gallery Hover Effects with Enhanced Interactivity
+    function attachImageInteractions() {
+      document.querySelectorAll('.gallery img').forEach((img, index) => {
+        img.style.animationDelay = `${index * 0.05}s`;
+        img.addEventListener('mouseenter', function() {
+          this.style.filter = 'brightness(1.1) saturate(1.2)';
+        });
+        img.addEventListener('mouseleave', function() {
+          this.style.filter = 'brightness(1) saturate(1)';
+        });
+      });
+    }
+
+    // Dynamic photo loading from backend
+    (function() {
+      const gallery = document.querySelector('.gallery');
+      let offset = 0;
+      const limit = 12;
+      let loading = false;
+
+      // Lazy load images via IntersectionObserver
+      const imgObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            const src = img.getAttribute('data-src');
+            if (src) img.src = src;
+            imgObserver.unobserve(img);
+          }
+        });
+      }, { rootMargin: '200px' });
+
+      function renderPhotos(list) {
+        const frag = document.createDocumentFragment();
+        list.forEach((p, i) => {
+          const img = document.createElement('img');
+          img.alt = p.title || `Photo ${p.id}`;
+          img.setAttribute('data-src', p.url + '?q=80&w=800');
+          img.loading = 'lazy';
+          img.style.opacity = '0';
+          img.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+          img.addEventListener('load', () => { img.style.opacity = '1'; });
+          frag.appendChild(img);
+          imgObserver.observe(img);
+        });
+        gallery.appendChild(frag);
+        attachImageInteractions();
+      }
+
+      async function loadMore() {
+        if (loading) return;
+        loading = true;
+        try {
+          const res = await fetch(`/api/photos?limit=${limit}&offset=${offset}`);
+          if (!res.ok) throw new Error('Network error');
+          const data = await res.json();
+          renderPhotos(data.photos || []);
+          offset += limit;
+          if (offset >= data.total) {
+            // no more
+            window.removeEventListener('scroll', onScroll);
+          }
+        } catch (e) {
+          console.error('Failed to load photos', e);
+        } finally {
+          loading = false;
+        }
+      }
+
+      function onScroll() {
+        const nearBottom = window.innerHeight + window.pageYOffset >= document.body.offsetHeight - 800;
+        if (nearBottom) loadMore();
+      }
+
+      // Initial load
+      loadMore();
+      window.addEventListener('scroll', onScroll);
+    })();
+
+    // Add ripple effect to buttons
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        
+        ripple.style.cssText = `
+          position: absolute;
+          width: ${size}px;
+          height: ${size}px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.6);
+          left: ${x}px;
+          top: ${y}px;
+          animation: ripple-animation 0.6s ease-out;
+        `;
+        
+        this.style.position = 'relative';
+        this.style.overflow = 'hidden';
+        this.appendChild(ripple);
+        
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    // Add ripple animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Parallax effect on scroll
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.style.backgroundPosition = `center ${scrolled * 0.5}px`;
+      }
+    });
+
+    // Add scroll progress bar
+    const progressBar = document.createElement('div');
+    progressBar.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #d4af37, #ff6b6b);
+      z-index: 999;
+      width: 0%;
+      transition: width 0.1s ease;
+    `;
+    document.body.insertBefore(progressBar, document.body.firstChild);
+
+    window.addEventListener('scroll', () => {
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = window.pageYOffset;
+      const width = (scrolled / windowHeight) * 100;
+      progressBar.style.width = width + '%';
+    });
+
+    // Product counter animation
+    function animateCounter(element, target, duration = 2000) {
+      let current = 0;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target;
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current);
+        }
+      }, 16);
+    }
+
+    // Navbar scroll effect
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 50) {
+        header.style.boxShadow = '0 10px 40px rgba(45,95,79,0.2)';
+        header.style.borderBottom = '2px solid rgba(212,175,55,0.3)';
+      } else {
+        header.style.boxShadow = '0 8px 32px rgba(45,95,79,0.1)';
+        header.style.borderBottom = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
